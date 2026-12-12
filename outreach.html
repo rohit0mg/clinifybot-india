@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClinifyBot 1-Tap Outreach Launcher</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0b1120; color: #f8fafc; padding: 16px; max-width: 720px; margin: 0 auto; }
+    h1 { font-size: 1.4rem; color: #10b981; margin-bottom: 6px; }
+    .sub { color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px; }
+    .card { background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    .card.sent { opacity: 0.55; border-color: #10b981; }
+    .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    h3 { font-size: 1.05rem; margin-bottom: 4px; }
+    .meta { color: #94a3b8; font-size: 0.85rem; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .btn { background: #10b981; color: #022c22; font-weight: 700; text-decoration: none; padding: 10px 14px; border-radius: 8px; font-size: 0.88rem; }
+    .btn-sec { background: #1e293b; color: #38bdf8; border: 1px solid #334155; }
+    .done-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 6px 10px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>ClinifyBot 1-Tap Outreach Launcher</h1>
+  <p class="sub">Tap any clinic below to open WhatsApp with the personalized pitch already typed. Just hit Send!</p>
+  <div id="list"></div>
+  <script>
+    const clinics = [
+      {name: "i-Smile Clinic", area: "Bhowanipore, 700020", phone: "919007927190", email: "drvedikal@gmail.com"},
+      {name: "Paradigm Dental & Skin Clinic", area: "Gariahat, 700029", phone: "919831087578", email: ""},
+      {name: "Cosmodent Aesthetic Skin Clinic", area: "Kalighat, 700029", phone: "919830442017", email: ""},
+      {name: "smile O scan", area: "Sector 3, Salt Lake, 700106", phone: "919804001005", email: ""},
+      {name: "Dr. Bhadani's Dental Clinic", area: "Sector 3, Bidhannagar, 700106", phone: "917980860185", email: "Dr.HarshitBhadani@gmail.com"},
+      {name: "Kolkata Dental Care", area: "Sector III, Salt Lake, 700106", phone: "919830141483", email: ""},
+      {name: "Teeth And Gums", area: "Sector 1, Salt Lake, 700064", phone: "913335528397", email: ""},
+      {name: "Glitter Dental Clinic", area: "Sector 3, Bidhannagar, 700106", phone: "919143000555", email: ""},
+      {name: "Safewhite Dental Clinic", area: "Sector 2, Bidhannagar, 700091", phone: "919831675871", email: ""},
+      {name: "Budding Smile Dental Clinic", area: "Sector 2, Salt Lake, 700091", phone: "919147368549", email: ""}
+    ];
+    function buildMsg(name) {
+      return `Namaskar Doctor / Team,\nApnader ${name} er Google Maps reviews dekhlam, khub bhalo feedback achhe.\nOnek somoy clinic close howar por ba busy hours e patient ra WhatsApp e appointment ba fees jiggesh kore, kintu reply late hole tara onno clinic e chole jay.\nAmi Kolkata r dental o skin clinics der jonno ekta 24/7 Automated Appointment Bot setup kore di, jeta 30 second e patient er name, number ar slot niye apnake instant alert pathabe.\nSample demo ta ekhane dekhte paren (15 second lagbe): https://rohit0mg.github.io/clinifybot-india/\nBhalo lagle janaben, 48 hours e apnader clinic er name e live kore debo.`;
+    }
+    const list = document.getElementById("list");
+    clinics.forEach((c, idx) => {
+      const i = idx + 1;
+      const msg = buildMsg(c.name);
+      const wa = `https://wa.me/${c.phone}?text=${encodeURIComponent(msg)}`;
+      const emailBtn = c.email ? `<a class="btn btn-sec" href="mailto:${c.email}?subject=${encodeURIComponent('24/7 Automated Appointment Bot Demo for ' + c.name)}&body=${encodeURIComponent(msg)}">Email Pitch</a>` : "";
+      list.innerHTML += `<div class="card" id="card-${i}"><div class="top"><div><h3>${i}. ${c.name}</h3><p class="meta">${c.area} | +${c.phone}</p></div><button class="done-btn" onclick="toggleDone(${i})" id="btn-${i}">Mark Sent</button></div><div class="actions"><a class="btn" href="${wa}" target="_blank" onclick="markDone(${i})">Send WhatsApp Pitch (1 Tap)</a>${emailBtn}</div></div>`;
+    });
+    function render() {
+      for (let i = 1; i <= clinics.length; i++) {
+        const sent = localStorage.getItem("sent_" + i) === "1";
+        document.getElementById("card-" + i).classList.toggle("sent", sent);
+        document.getElementById("btn-" + i).textContent = sent ? "Sent ✓" : "Mark Sent";
+      }
+    }
+    function markDone(i) { localStorage.setItem("sent_" + i, "1"); render(); }
+    function toggleDone(i) { localStorage.setItem("sent_" + i, localStorage.getItem("sent_" + i) === "1" ? "0" : "1"); render(); }
+    render();
+  </script>
+</body>
+</html>
