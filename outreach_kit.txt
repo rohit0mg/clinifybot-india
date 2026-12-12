@@ -1,0 +1,18 @@
+WHATSAPP OUTREACH KIT FOR KOLKATA CLINICS
+
+=== MESSAGE 1: FIRST TOUCH (Send on WhatsApp to the clinic's number) ===
+Namaskar Doctor / Team,
+Apnader [Clinic Name] er Google Maps reviews dekhlam, khub bhalo feedback achhe.
+Ami ekta chhoto kotha bolte chaichilam. Onek somoy clinic close howar por ba busy hours e patient ra WhatsApp e appointment ba fees jiggesh kore, kintu reply late hole tara onno clinic e chole jay.
+Ami Kolkata r dental o skin clinics der jonno ekta 24/7 Automated Appointment Bot setup kore di, jeta 30 second e patient er name, number ar slot niye apnake instant alert pathabe.
+Ami ki apnader clinic er jonno ekta free live demo link pathabo? Dekhte 1 minute lagbe.
+
+=== MESSAGE 2: FOLLOW UP (After 2 days if no reply) ===
+Namaskar, ager message ta hoyto miss hoyeche. Ami apnader jonno ekta sample clinic booking demo ready korechi jeta dekhle bujhte parben patient kivabe 3 taps e slot book kore:
+https://rohit0mg.github.io/clinifybot-india/
+Bhalo lagle janaben, 48 hours e apnader clinic er name e live kore debo.
+
+=== OFFER & PRICING SUMMARY (When they ask "Koto lagbe?") ===
+1. Starter Setup: Rs 4,999 one time setup + Rs 999/month maintenance.
+   Includes: 24/7 Appointment Booking Bot, Services & Fees Menu, Location Pin, Instant Doctor/Reception Lead Alerts.
+2. Payment: 50% advance (Rs 2,500) via UPI to start, remaining 50% after live testing on your clinic's account.
